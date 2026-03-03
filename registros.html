@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registros guardados</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background: #007BFF;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Instituciones registradas</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Institución</th>
+            <th>Número de equipos</th>
+            <th>Autoridad educativa</th>
+            <th>Cargo</th>
+        </tr>
+    </thead>
+    <tbody id="tabla"></tbody>
+</table>
+
+<script>
+    let registros = JSON.parse(localStorage.getItem("registros")) || [];
+    let tabla = document.getElementById("tabla");
+
+    registros.forEach(r => {
+        let fila = document.createElement("tr");
+        fila.innerHTML = `
+            <td>${r.institucion}</td>
+            <td>${r.equipos}</td>
+            <td>${r.autoridad}</td>
+            <td>${r.cargo}</td>
+        `;
+        tabla.appendChild(fila);
+    });
+</script>
+
+</body>
+</html>
